@@ -18,14 +18,14 @@ Then open <http://127.0.0.1:4173/>.
 
 ## Custom Domain / Base URL
 
-Set `SITE_URL` when building (for example if using a custom domain instead of GitHub Pages project URL):
+Set `SITE_URL` when building locally, or set a repository variable named `SITE_URL` under **Settings → Secrets and variables → Actions → Variables** in GitHub (for example `https://opencode.sudo.systems`):
 
 ```bash
-SITE_URL="https://security.sudo.systems" npm run build
+SITE_URL="https://opencode.sudo.systems" npm run build
 ```
 
 ## Deploy to GitHub Pages
 
-1. Push the `main` branch to `bramvanoploo/opencode-sandbox-plugins-website`.
-2. In the GitHub repository **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. The included `.github/workflows/deploy.yml` workflow builds `dist/`, verifies all translations and links, and deploys automatically on every push to `main`.
+1. In the GitHub repository **Settings → Pages**, keep **Source** set to **GitHub Actions**.
+2. `.github/workflows/ci.yml` validates builds, translations, and links on every push and pull request to `main`.
+3. `.github/workflows/deploy.yml` builds and deploys automatically whenever a new **GitHub Release** is published (or when triggered manually via **Actions → Deploy to GitHub Pages → Run workflow**).
