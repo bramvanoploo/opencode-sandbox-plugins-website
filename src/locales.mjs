@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_URL = "https://bramvanoploo.github.io/opencode-sandbox-plugins-website";
+export const DEFAULT_SITE_URL = "https://opencode-sandbox.sudo.systems";
 
 export const LOCALES = [
   {

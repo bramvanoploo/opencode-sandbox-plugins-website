@@ -17,6 +17,7 @@ fs.copyFileSync(path.join(srcDir, "styles.css"), path.join(distDir, "styles.css"
 fs.copyFileSync(path.join(srcDir, "app.js"), path.join(distDir, "app.js"));
 fs.cpSync(path.join(srcDir, "assets"), path.join(distDir, "assets"), { recursive: true });
 fs.writeFileSync(path.join(distDir, ".nojekyll"), "");
+fs.writeFileSync(path.join(distDir, "CNAME"), `${new URL(siteUrl).hostname}\n`, "utf8");
 
 const today = new Date().toISOString().slice(0, 10);
 
