@@ -1,0 +1,12 @@
+{
+  "name": "opencode-sandbox-plugins-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multilingual, SEO-optimized website for the OpenCode Security Suite plugins (opencode-sandbox, opencode-mcp-sandbox, opencode-leak-guard)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "preview": "node scripts/preview.mjs"
+  }
+}

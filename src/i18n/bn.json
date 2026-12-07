@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "OpenCode Security Suite — স্যান্ডবক্স, MCP আইসোলেশন ও লিক গার্ড প্লাগইন",
+    "description": "OpenCode Desktop ও TUI-এর জন্য তিনটি নিরাপত্তা প্লাগইন: OS-স্তরের ফাইল ও শেল স্যান্ডবক্সিং (opencode-sandbox), লোকাল ও রিমোট MCP সার্ভার আইসোলেশন (opencode-mcp-sandbox), এবং ডেটা ও সিক্রেট লিক প্রতিরোধ (opencode-leak-guard)।",
+    "keywords": "opencode, opencode plugin, opencode-sandbox, opencode-mcp-sandbox, opencode-leak-guard, ai coding agent security, bubblewrap sandbox, mcp sandbox, secret leak prevention"
+  },
+  "nav": {
+    "brand": "OpenCode Security Suite",
+    "plugins": "প্লাগইনসমূহ",
+    "security": "সুরক্ষা সীমা",
+    "install": "ইনস্টল",
+    "author": "নির্মাতা",
+    "themeToggle": "লাইট বা ডার্ক থিম পরিবর্তন করুন",
+    "langLabel": "ভাষা"
+  },
+  "hero": {
+    "eyebrow": "OpenCode Desktop ও TUI-এর জন্য বহুস্তরীয় নিরাপত্তা",
+    "title": "OpenCode স্যান্ডবক্স করুন। সিক্রেট লিক থামান।",
+    "subtitle": "তিনটি সুনির্দিষ্ট প্লাগইন যা আপনার দৈনন্দিন কাজের গতি নষ্ট না করেই ফাইল, শেল কমান্ড, MCP সার্ভার এবং আউটবাউন্ড AI ট্র্যাফিক সুরক্ষিত রাখে।",
+    "ctaPrimary": "প্লাগইন দেখুন",
+    "ctaSecondary": "নিরাপত্তা পরিসর",
+    "installLabel": "এক কমান্ডেই তিনটি প্লাগইন ইনস্টল করুন",
+    "copy": "কপি",
+    "copied": "কপি হয়েছে!",
+    "diagramTitle": "৩-স্তরের সুরক্ষা স্থাপত্য",
+    "layer1Title": "বিল্ট-ইন টুল ও শেল",
+    "layer1Sub": "opencode-sandbox · bwrap / sandbox-exec / srt",
+    "layer2Title": "লোকাল ও রিমোট MCP",
+    "layer2Sub": "opencode-mcp-sandbox · fail-closed srt",
+    "layer3Title": "আউটবাউন্ড ও LLM সিক্রেট",
+    "layer3Sub": "opencode-leak-guard · DLP, SSRF ও অডিট"
+  },
+  "opencode": {
+    "badge": "OpenCode-এর জন্য নির্মিত",
+    "title": "OpenCode কী?",
+    "text": "OpenCode হলো আপনার টার্মিনাল (TUI) এবং ডেস্কটপের জন্য একটি ওপেন-সোর্স AI কোডিং এজেন্ট যা যেকোনো মডেল প্রোভাইডারের সাথে কাজ করে। এটি কোড পড়ে, ফাইল সম্পাদনা করে, শেল কমান্ড চালায় এবং MCP টুলের সাথে যুক্ত হয় — তাই শক্তিশালী লোকাল সুরক্ষা অপরিহার্য।",
+    "link": "opencode.ai দেখুন"
+  },
+  "plugins": {
+    "heading": "তিনটি প্লাগইন। শূন্য বাড়তি ভার।",
+    "subheading": "একটি বা তিনটিই ইনস্টল করুন। যেকোনো একটি প্লাগইন সরাসরি OpenCode সেটিংস বা TUI থেকে বাকি দুটি প্লাগইন ইনস্টল ও আপডেট করতে পারে।",
+    "clickZoom": "বড় করে দেখতে স্ক্রিনশটে ক্লিক করুন",
+    "links": {
+      "npm": "npm",
+      "github": "GitHub",
+      "issues": "Issues",
+      "docs": "ডকস"
+    },
+    "items": {
+      "sandbox": {
+        "role": "স্তর ১ · ফাইল, শেল ও নেটওয়ার্ক",
+        "tagline": "OpenCode-এর নিজস্ব অনুমতি প্রম্পটসহ OS-স্তরের স্যান্ডবক্সিং।",
+        "bullets": [
+          "once, always বা reject প্রম্পটসহ ফাইল টুল অনুমতি নিয়ন্ত্রণ",
+          "bubblewrap, sandbox-exec বা srt দিয়ে OS-স্তরের শেল ও নেটওয়ার্ক সীমা",
+          "রিড-অনলি টগল (Alt+S) এবং সিক্রেট-মুক্ত রোটেটিং অডিট লগ",
+          "ডেস্কটপ সেটিংস UI, কম্পোজার পিল ও TUI স্ল্যাশ কমান্ড"
+        ],
+        "alt": "OpenCode ডেস্কটপ সেটিংসে opencode-sandbox প্যানেলের স্ক্রিনশট"
+      },
+      "mcpSandbox": {
+        "role": "স্তর ২ · MCP সার্ভার",
+        "tagline": "লোকাল MCP সার্ভারে এক-ক্লিক OS স্যান্ডবক্সিং ও রিমোট ব্লকিং।",
+        "bullets": [
+          "বিচ্ছিন্ন srt প্রোফাইলে লোকাল MCP সার্ভার প্রসেস চালায়",
+          "লোকাল ও রিমোট (http/sse) MCP সার্ভার ব্লক বা আনইনস্টল করুন",
+          "fail-closed স্টার্টআপ ও OpenCode কনফিগে রাইট-সুরক্ষা",
+          "Strict, Workspace ও npm প্রিসেটসহ সার্ভার-ভিত্তিক stdio লগ"
+        ],
+        "alt": "OpenCode ডেস্কটপ সেটিংসে opencode-mcp-sandbox প্যানেলের স্ক্রিনশট"
+      },
+      "leakGuard": {
+        "role": "স্তর ৩ · এগ্রেস ও সিক্রেট DLP",
+        "tagline": "ওয়েব সার্চ, রিডাইরেক্ট SSRF, রিমোট Git রেফ, পুশ ও LLM লিক বন্ধ করে।",
+        "bullets": [
+          "websearch/codesearch ব্লক বা নিয়ন্ত্রণ করে এবং কোয়েরিতে সিক্রেট স্ক্যান করে",
+          "SSRF ও প্রাইভেট IP আটকাতে webfetch রিডাইরেক্ট চেইন যাচাই করে",
+          "আউটবাউন্ড LLM HTTP, WebSocket ও AI SDK ট্র্যাফিক স্ক্যান (block/redact/localOnly)",
+          "এক ক্লিকে opencode.json নিরাপত্তা অডিট ও হার্ডেনিং"
+        ],
+        "alt": "OpenCode ডেস্কটপ সেটিংসে opencode-leak-guard প্যানেলের স্ক্রিনশট"
+      }
+    }
+  },
+  "security": {
+    "heading": "উদ্দেশ্য ও নিরাপত্তা সীমারেখা",
+    "intention": "AI কোডিং এজেন্ট কার্যকর হতে হলে কিছুটা স্বাধীনতা প্রয়োজন, কিন্তু অনিয়ন্ত্রিত ফাইল, শেল, MCP ও নেটওয়ার্ক অ্যাক্সেস বাস্তব ঝুঁকি তৈরি করে। আমার লক্ষ্য হলো ব্যবহারিক ও স্বচ্ছ বহুস্তরীয় সুরক্ষা দেওয়া — এবং একটি ইন-প্রসেস প্লাগইন একা কী করতে পারে না তা স্পষ্ট জানানো।",
+    "coveredTitle": "স্যুইট দ্বারা সুরক্ষিত",
+    "covered": [
+      "বিল্ট-ইন ফাইল টুল (read, write, edit, patch, glob, grep, list, cd)",
+      "OS স্যান্ডবক্সিংয়ের মাধ্যমে শেল ও টার্মিনাল কমান্ড (bwrap / sandbox-exec / srt)",
+      "লোকাল MCP সার্ভার প্রসেস + রিমোট MCP সার্ভার ব্লক/আনইনস্টল",
+      "WebSearch / CodeSearch কোয়েরি ও WebFetch রিডাইরেক্ট (SSRF ও প্রাইভেট IP)",
+      "আউটবাউন্ড LLM পেলোড, WebSocket ফ্রেম ও পুশ নোটিফিকেশন স্ক্যানিং",
+      "টেম্পার-সুরক্ষিত OpenCode কনফিগ ও সংবেদনশীল তথ্যমুক্ত JSONL অডিট লগ"
+    ],
+    "uncoveredTitle": "সৎ সীমাবদ্ধতা (আওতাভুক্ত নয়)",
+    "uncovered": [
+      "ক্লাউড LLM API এখনো আপনার পাঠানো প্রম্পট পায় (যদি না localOnly + লোকাল মডেল ব্যবহার করেন)",
+      "প্লাগইন হুকের বাইরের OpenCode/Electron অভ্যন্তরীণ ট্র্যাফিক (OS ফায়ারওয়াল বা bwrap --unshare-net প্রয়োজন)",
+      "একই JS রানটাইমে চলা অন্যান্য থার্ড-পার্টি OpenCode প্লাগইন",
+      "URL যাচাই ও fetch-এর মধ্যে DNS রিবাইন্ডিং (TOCTOU) — কমানো হয়েছে, তবে পুরোপুরি দূর করা যায় না"
+    ]
+  },
+  "install": {
+    "heading": "দ্রুত শুরু ও সিস্টেম পূর্বশর্ত",
+    "subheading": "OpenCode CLI দিয়ে ইনস্টল করুন এবং সেটিংস বা TUI কমান্ড প্যালেট থেকে সহজেই পরিচালনা করুন।",
+    "osLinux": "Linux: ripgrep (rg), bubblewrap (bwrap) ও socat",
+    "osMac": "macOS: ripgrep (rg) + বিল্ট-ইন sandbox-exec",
+    "osWin": "Windows: Node.js + npx srt windows-install (একবারের সেটআপ)",
+    "companionTip": "টিপস: প্রতিটি প্লাগইনের ভেতরেই বাকি দুটি সহযোগী প্লাগইন ইনস্টল ও আপডেট করার ব্যবস্থা আছে।"
+  },
+  "author": {
+    "heading": "নির্মাতা",
+    "name": "Bram van Oploo",
+    "role": "নেদারল্যান্ডস-ভিত্তিক সিনিয়র ওয়েব ডেভেলপার ও Sudo Systems-এর প্রতিষ্ঠাতা।",
+    "github": "GitHub",
+    "website": "sudo.systems"
+  },
+  "footer": {
+    "credits": "pi-sandbox (Chris Arderne), pi-mono (Mario Zechner) এবং Anthropic sandbox-runtime-এর ভিত্তিতে নির্মিত। MIT লাইসেন্স।",
+    "closeLightbox": "প্রিভিউ বন্ধ করুন"
+  }
+}

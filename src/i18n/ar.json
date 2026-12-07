@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "مجموعة أمان OpenCode — إضافات العزل وحماية MCP ومنع تسرب البيانات",
+    "description": "ثلاث إضافات أمان معيارية لتطبيق OpenCode Desktop و TUI: عزل الملفات والأوامر على مستوى النظام (opencode-sandbox)، وعزل خوادم MCP المحلية والبعيدة (opencode-mcp-sandbox)، ومنع تسرب الأسرار والبيانات (opencode-leak-guard).",
+    "keywords": "opencode, opencode plugin, opencode-sandbox, opencode-mcp-sandbox, opencode-leak-guard, أمان وكلاء البرمجة, عزل mcp, منع تسرب المفاتيح, حماية ssrf"
+  },
+  "nav": {
+    "brand": "OpenCode Security Suite",
+    "plugins": "الإضافات",
+    "security": "نطاق الحماية",
+    "install": "التثبيت",
+    "author": "المطور",
+    "themeToggle": "تبديل المظهر الفاتح أو الداكن",
+    "langLabel": "اللغة"
+  },
+  "hero": {
+    "eyebrow": "حماية متعددة الطبقات لـ OpenCode Desktop و TUI",
+    "title": "اعزل OpenCode. امنع تسرب الأسرار.",
+    "subtitle": "ثلاث إضافات مركزة تُؤمّن الملفات وأوامر الطرفية وخوادم MCP وحركة الذكاء الاصطناعي الصادرة دون تعطيل سير عملك اليومي.",
+    "ctaPrimary": "استكشف الإضافات",
+    "ctaSecondary": "حدود الأمان",
+    "installLabel": "ثبّت الإضافات الثلاث بأمر واحد",
+    "copy": "نسخ",
+    "copied": "تم النسخ!",
+    "diagramTitle": "بنية الحماية ثلاثية الطبقات",
+    "layer1Title": "الأدوات المدمجة والطرفية",
+    "layer1Sub": "opencode-sandbox · bwrap / sandbox-exec / srt",
+    "layer2Title": "خوادم MCP المحلية والبعيدة",
+    "layer2Sub": "opencode-mcp-sandbox · srt fail-closed",
+    "layer3Title": "البيانات الصادرة وأسرار LLM",
+    "layer3Sub": "opencode-leak-guard · DLP و SSRF وتدقيق الإعدادات"
+  },
+  "opencode": {
+    "badge": "مُصمم لـ OpenCode",
+    "title": "ما هو OpenCode؟",
+    "text": "OpenCode هو وكيل برمجة بالذكاء الاصطناعي مفتوح المصدر للطرفية (TUI) وسطح المكتب يعمل مع أي مزود نماذج. يقرأ الشيفرة، ويعدل الملفات، وينفذ الأوامر، ويتصل بأدوات MCP — ولذلك تُعد القيود المحلية القوية ضرورية.",
+    "link": "زيارة opencode.ai"
+  },
+  "plugins": {
+    "heading": "ثلاث إضافات. بلا تعقيد.",
+    "subheading": "ثبّت واحدة أو الثلاث معاً. أي إضافة تتيح لك تثبيت وتحديث الإضافتين المرافقتين مباشرة من إعدادات OpenCode أو واجهة TUI.",
+    "clickZoom": "انقر على الصورة للتكبير",
+    "links": {
+      "npm": "npm",
+      "github": "GitHub",
+      "issues": "Issues",
+      "docs": "التوثيق"
+    },
+    "items": {
+      "sandbox": {
+        "role": "الطبقة 1 · الملفات والطرفية والشبكة",
+        "tagline": "عزل على مستوى نظام التشغيل مع نوافذ أذونات OpenCode الأصلية.",
+        "bullets": [
+          "قوائم السماح والمنع لأدوات الملفات مع خيارات مرة واحدة أو دائماً أو رفض",
+          "تقييد الطرفية والشبكة عبر bubblewrap أو sandbox-exec أو srt",
+          "وضع القراءة فقط (Alt+S) وسجل نشاط متجدد مع إخفاء الأسرار",
+          "واجهة إعدادات Desktop وشريط الحالة وأوامر TUI المختصرة"
+        ],
+        "alt": "إعدادات OpenCode Desktop تعرض لوحة opencode-sandbox"
+      },
+      "mcpSandbox": {
+        "role": "الطبقة 2 · خوادم MCP",
+        "tagline": "عزل فوري لخوادم MCP المحلية وحظر الخوادم البعيدة.",
+        "bullets": [
+          "تشغيل عمليات خوادم MCP المحلية داخل ملفات srt معزولة",
+          "حظر أو إزالة خوادم MCP المحلية والبعيدة (http/sse)",
+          "إغلاق آمن عند الفشل وحماية ملفات إعداد OpenCode من الكتابة",
+          "سجلات stdio محدودة لكل خادم مع قوالب Strict و Workspace و npm"
+        ],
+        "alt": "إعدادات OpenCode Desktop تعرض لوحة opencode-mcp-sandbox"
+      },
+      "leakGuard": {
+        "role": "الطبقة 3 · منع التسرب وفحص الأسرار",
+        "tagline": "يغلق تسربات البحث عن الويب، وإعادة توجيه SSRF، وروابط Git، والإشعارات، و LLM.",
+        "bullets": [
+          "حظر أو تقييد websearch/codesearch وفحص الاستعلامات بحثاً عن الأسرار",
+          "تتبع إعادة توجيه webfetch لمنع SSRF وعناوين الشبكة الخاصة",
+          "فحص حركة LLM الصادرة (HTTP و WebSocket و AI SDK) مع الحظر أو التنقيح",
+          "تدقيق أمني وتحصين ملف opencode.json بنقرة واحدة"
+        ],
+        "alt": "إعدادات OpenCode Desktop تعرض لوحة opencode-leak-guard"
+      }
+    }
+  },
+  "security": {
+    "heading": "الهدف من الإضافات ونطاق تغطيتها",
+    "intention": "تحتاج وكلاء البرمجة إلى استقلالية لتكون مفيدة، لكن الوصول غير المقيد للملفات والطرفية و MCP والشبكة يخلق مخاطر حقيقية. هدفي توفير حماية عملية وشفافة متعددة الطبقات — مع الصراحة التامة حول ما لا تستطيع إضافة برمجية معالجته بمفردها.",
+    "coveredTitle": "ما تحميه المجموعة",
+    "covered": [
+      "أدوات الملفات المدمجة (read, write, edit, patch, glob, grep, list, cd)",
+      "أوامر الطرفية والشل عبر عزل نظام التشغيل (bwrap / sandbox-exec / srt)",
+      "عمليات MCP المحلية + حظر وإزالة خوادم MCP البعيدة",
+      "استعلامات WebSearch/CodeSearch وسلاسل توجيه WebFetch (SSRF والشبكات الخاصة)",
+      "حمولات LLM الصادرة و WebSocket وإشعارات الدفع (حظر أو إخفاء الأسرار)",
+      "إعدادات OpenCode المحمية من العبث وسجلات تدقيق JSONL منقحة"
+    ],
+    "uncoveredTitle": "حدود صريحة (خارج التغطية)",
+    "uncovered": [
+      "تستمر واجهات LLM السحابية في استلام الأوامر ما لم تستخدم localOnly مع نموذج محلي",
+      "حركة OpenCode/Electron الداخلية خارج خطافات الإضافات (تتطلب جدار حماية أو bwrap --unshare-net)",
+      "إضافات OpenCode الأخرى التي تعمل داخل نفس بيئة تشغيل JS",
+      "هجمات DNS rebinding (TOCTOU) بين فحص الرابط والطلب (مخففة وليست ملغاة كلياً)"
+    ]
+  },
+  "install": {
+    "heading": "البدء السريع ومتطلبات النظام",
+    "subheading": "ثبّت عبر سطر أوامر OpenCode ثم أدر كل شيء بصرياً من الإعدادات أو لوحة أوامر TUI.",
+    "osLinux": "Linux: أدوات ripgrep (rg) و bubblewrap (bwrap) و socat",
+    "osMac": "macOS: أداة ripgrep (rg) + sandbox-exec المدمج",
+    "osWin": "Windows: Node.js + أمر npx srt windows-install (إعداد لمرة واحدة)",
+    "companionTip": "تلميح: تتضمن كل إضافة مثبتاً ومحدّثاً مدمجاً للإضافتين المرافقتين."
+  },
+  "author": {
+    "heading": "من تطوير",
+    "name": "Bram van Oploo",
+    "role": "مطور ويب أول ومؤسس Sudo Systems في هولندا.",
+    "github": "GitHub",
+    "website": "sudo.systems"
+  },
+  "footer": {
+    "credits": "مبني على أسس pi-sandbox (Chris Arderne) و pi-mono (Mario Zechner) و Anthropic sandbox-runtime. رخصة MIT.",
+    "closeLightbox": "إغلاق المعاينة"
+  }
+}

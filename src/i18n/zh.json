@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "OpenCode 安全套件 — 沙箱、MCP 隔离与防泄漏插件",
+    "description": "面向 OpenCode Desktop 与 TUI 的三款模块化安全插件：系统级文件与 Shell 沙箱 (opencode-sandbox)、本地与远程 MCP 服务器隔离 (opencode-mcp-sandbox) 及出站密钥防泄漏保护 (opencode-leak-guard)。",
+    "keywords": "opencode, opencode 插件, opencode-sandbox, opencode-mcp-sandbox, opencode-leak-guard, ai 编程代理安全, bubblewrap 沙箱, mcp 隔离, 防密钥泄漏, ssrf 防护"
+  },
+  "nav": {
+    "brand": "OpenCode Security Suite",
+    "plugins": "插件介绍",
+    "security": "安全边界",
+    "install": "快速安装",
+    "author": "关于作者",
+    "themeToggle": "切换深色或浅色主题",
+    "langLabel": "语言"
+  },
+  "hero": {
+    "eyebrow": "OpenCode Desktop 与 TUI 的纵深防御",
+    "title": "沙箱隔离 OpenCode，阻止密钥泄漏。",
+    "subtitle": "三款轻量插件全面锁定文件、Shell 命令、MCP 服务器与出站 AI 流量，同时不打断日常开发流程。",
+    "ctaPrimary": "查看三款插件",
+    "ctaSecondary": "安全覆盖范围",
+    "installLabel": "一条命令安装全部三款插件",
+    "copy": "复制",
+    "copied": "已复制!",
+    "diagramTitle": "三层安全防护架构",
+    "layer1Title": "内置工具与 Shell",
+    "layer1Sub": "opencode-sandbox · bwrap / sandbox-exec / srt",
+    "layer2Title": "本地与远程 MCP",
+    "layer2Sub": "opencode-mcp-sandbox · 故障安全关闭 srt",
+    "layer3Title": "出站流量与 LLM 密钥",
+    "layer3Sub": "opencode-leak-guard · DLP、SSRF 与配置审计"
+  },
+  "opencode": {
+    "badge": "专为 OpenCode 打造",
+    "title": "什么是 OpenCode？",
+    "text": "OpenCode 是一款支持任意模型提供商的开源 AI 编程代理（提供终端 TUI 与桌面版）。它能读取代码、修改文件、执行 Shell 命令并连接 MCP 工具，因此可靠的本地安全护栏至关重要。",
+    "link": "访问 opencode.ai"
+  },
+  "plugins": {
+    "heading": "三款插件，零冗余。",
+    "subheading": "可单独或全部安装。任意一款插件都能直接从 OpenCode 设置或 TUI 中一键安装并更新另外两款配套插件。",
+    "clickZoom": "点击截图查看大图",
+    "links": {
+      "npm": "npm",
+      "github": "GitHub",
+      "issues": "Issues",
+      "docs": "文档"
+    },
+    "items": {
+      "sandbox": {
+        "role": "第 1 层 · 文件、Shell 与网络",
+        "tagline": "系统级沙箱隔离，结合 OpenCode 原生权限确认弹窗。",
+        "bullets": [
+          "文件工具黑白名单控制，支持单次、始终或拒绝授权",
+          "通过 bubblewrap、sandbox-exec 或 srt 强制隔离 Shell 与网络",
+          "一键只读模式 (Alt+S) 与自动脱敏轮转审计日志",
+          "集成桌面设置面板、输入框状态胶囊与 TUI 斜杠命令"
+        ],
+        "alt": "OpenCode 桌面设置中的 opencode-sandbox 面板截图"
+      },
+      "mcpSandbox": {
+        "role": "第 2 层 · MCP 服务器",
+        "tagline": "一键隔离本地 MCP 服务器，并支持屏蔽或卸载远程 MCP。",
+        "bullets": [
+          "使用独立 srt 配置包裹本地 MCP 服务器进程",
+          "禁用或直接卸载本地与远程 (http/sse) MCP 服务器",
+          "故障安全关闭机制与强制写保护的 OpenCode 配置文件",
+          "内置 Strict、Workspace、npm 预设及分服务器 stdio 日志"
+        ],
+        "alt": "OpenCode 桌面设置中的 opencode-mcp-sandbox 面板截图"
+      },
+      "leakGuard": {
+        "role": "第 3 层 · 出站与密钥 DLP",
+        "tagline": "封堵网页搜索、重定向 SSRF、远程 Git 引用、推送及 LLM 密钥泄漏。",
+        "bullets": [
+          "禁用或审查 websearch/codesearch，拦截含密钥的搜索词",
+          "解析 webfetch 重定向链，拦截 SSRF 与内网私有 IP",
+          "扫描出站 LLM HTTP/WebSocket/AI SDK 请求（拦截/脱敏/仅本地）",
+          "一键安全审计并加固 opencode.json 配置"
+        ],
+        "alt": "OpenCode 桌面设置中的 opencode-leak-guard 面板截图"
+      }
+    }
+  },
+  "security": {
+    "heading": "设计初衷与安全边界",
+    "intention": "AI 编程代理需要自主权限才能高效工作，但毫无限制的文件、Shell、MCP 与网络访问会带来真实风险。我希望提供实用且透明的纵深防御，同时也坦诚说明进程内插件无法独立解决的边界。",
+    "coveredTitle": "本套件保护的范围",
+    "covered": [
+      "内置文件工具 (read, write, edit, patch, glob, grep, list, cd)",
+      "通过系统级沙箱限制 Shell 与终端命令 (bwrap / sandbox-exec / srt)",
+      "本地 MCP 进程隔离，以及远程 MCP 服务器的拦截与卸载",
+      "WebSearch / CodeSearch 查询词与 WebFetch 重定向链 (SSRF 与内网 IP)",
+      "出站 LLM 载荷、WebSocket 帧与推送通知中的密钥拦截/脱敏",
+      "防篡改 OpenCode 配置文件与自动脱敏轮转 JSONL 审计日志"
+    ],
+    "uncoveredTitle": "坦诚边界（未覆盖范围）",
+    "uncovered": [
+      "若使用云端模型 API，发送的提示词和文件仍会发往所选服务商（除非启用 localOnly 并配合本地模型）",
+      "绕过插件钩子的 OpenCode/Electron 内部直连流量（需配合系统防火墙或 bwrap --unshare-net）",
+      "运行在同一 JS 运行时中的其他第三方 OpenCode 插件",
+      "URL 校验与实际抓取之间的 DNS 重绑定 (TOCTOU) 竞态风险（进程内可缓解但无法彻底消除）"
+    ]
+  },
+  "install": {
+    "heading": "快速开始与系统前置条件",
+    "subheading": "通过 OpenCode CLI 安装，随后可在桌面端设置或 TUI 命令面板中可视化管理。",
+    "osLinux": "Linux：ripgrep (rg)、bubblewrap (bwrap) 与 socat",
+    "osMac": "macOS：ripgrep (rg) + 系统内置 sandbox-exec",
+    "osWin": "Windows：Node.js + npx srt windows-install（一次性初始化）",
+    "companionTip": "提示：任意一款插件均内置其余两款配套插件的一键安装与更新器。"
+  },
+  "author": {
+    "heading": "作者简介",
+    "name": "Bram van Oploo",
+    "role": "荷兰资深 Web 开发者，Sudo Systems 创始人。",
+    "github": "GitHub",
+    "website": "sudo.systems"
+  },
+  "footer": {
+    "credits": "基于 pi-sandbox (Chris Arderne)、pi-mono (Mario Zechner) 与 Anthropic sandbox-runtime 构建。MIT 开源协议。",
+    "closeLightbox": "关闭预览"
+  }
+}

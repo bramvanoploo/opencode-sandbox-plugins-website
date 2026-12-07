@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#121010"/>
+  <circle cx="220" cy="140" r="320" fill="#30D158" fill-opacity="0.10"/>
+  <circle cx="620" cy="520" r="340" fill="#0A84FF" fill-opacity="0.10"/>
+  <circle cx="1020" cy="160" r="300" fill="#FF9F0A" fill-opacity="0.10"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 126H1200M0 252H1200M0 378H1200M0 504H1200"/>
+    <path d="M200 0V630M400 0V630M600 0V630M800 0V630M1000 0V630"/>
+  </g>
+
+  <rect x="56" y="56" width="1088" height="518" rx="28" fill="#1B1818" fill-opacity="0.9" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5"/>
+
+  <!-- Badge -->
+  <rect x="96" y="102" width="292" height="36" rx="18" fill="#252121" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <circle cx="118" cy="120" r="5" fill="#30D158"/>
+  <text x="134" y="125" fill="#CFC9C6" font-family="DejaVu Sans, Inter, sans-serif" font-size="14" font-weight="600" letter-spacing="0.06em">OPENCODE SECURITY SUITE</text>
+
+  <!-- Headline -->
+  <text x="96" y="210" fill="#F8F5F3" font-family="DejaVu Sans, Inter, sans-serif" font-size="54" font-weight="800" letter-spacing="-0.02em">Sandbox OpenCode.</text>
+  <text x="96" y="274" fill="#F8F5F3" font-family="DejaVu Sans, Inter, sans-serif" font-size="54" font-weight="800" letter-spacing="-0.02em">Stop Secret Leaks.</text>
+  <text x="96" y="330" fill="#ABA39F" font-family="DejaVu Sans, Inter, sans-serif" font-size="24" font-weight="400">OS-level file, shell &amp; MCP isolation plus egress DLP for OpenCode Desktop &amp; TUI.</text>
+
+  <!-- 3 Plugin Cards -->
+  <rect x="96" y="384" width="320" height="132" rx="16" fill="#221E1E" stroke="#30D158" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="124" cy="418" r="7" fill="#30D158"/>
+  <text x="142" y="424" fill="#F8F5F3" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700">opencode-sandbox</text>
+  <text x="116" y="458" fill="#ABA39F" font-family="DejaVu Sans, sans-serif" font-size="15">Files, shell &amp; network</text>
+  <text x="116" y="482" fill="#ABA39F" font-family="DejaVu Sans, sans-serif" font-size="15">OS sandbox + prompts</text>
+
+  <rect x="440" y="384" width="320" height="132" rx="16" fill="#221E1E" stroke="#0A84FF" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="468" cy="418" r="7" fill="#0A84FF"/>
+  <text x="486" y="424" fill="#F8F5F3" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700">opencode-mcp-sandbox</text>
+  <text x="460" y="458" fill="#ABA39F" font-family="DejaVu Sans, sans-serif" font-size="15">Local MCP server srt</text>
+  <text x="460" y="482" fill="#ABA39F" font-family="DejaVu Sans, sans-serif" font-size="15">isolation &amp; remote blocks</text>
+
+  <rect x="784" y="384" width="320" height="132" rx="16" fill="#221E1E" stroke="#FF9F0A" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="812" cy="418" r="7" fill="#FF9F0A"/>
+  <text x="830" y="424" fill="#F8F5F3" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700">opencode-leak-guard</text>
+  <text x="804" y="458" fill="#ABA39F" font-family="DejaVu Sans, sans-serif" font-size="15">WebSearch, SSRF redirects</text>
+  <text x="804" y="482" fill="#ABA39F" font-family="DejaVu Sans, sans-serif" font-size="15">&amp; LLM secret scanning</text>
+</svg>

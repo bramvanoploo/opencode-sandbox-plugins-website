@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "OpenCode Security Suite — Plugins Sandbox, Isolation MCP & Leak Guard",
+    "description": "Trois plugins de sécurité modulaires pour OpenCode Desktop & TUI : sandboxing OS des fichiers et du shell (opencode-sandbox), isolation des serveurs MCP (opencode-mcp-sandbox) et prévention des fuites de secrets (opencode-leak-guard).",
+    "keywords": "opencode, opencode plugin, opencode-sandbox, opencode-mcp-sandbox, opencode-leak-guard, sécurité agent ia, bubblewrap sandbox, mcp sandbox, fuite de secrets, protection ssrf"
+  },
+  "nav": {
+    "brand": "OpenCode Security Suite",
+    "plugins": "Plugins",
+    "security": "Couverture",
+    "install": "Installation",
+    "author": "Auteur",
+    "themeToggle": "Basculer entre thème clair et sombre",
+    "langLabel": "Langue"
+  },
+  "hero": {
+    "eyebrow": "Défense en profondeur pour OpenCode Desktop & TUI",
+    "title": "Isolez OpenCode. Stoppez les fuites.",
+    "subtitle": "Trois plugins ciblés pour verrouiller fichiers, commandes shell, serveurs MCP et trafic IA sortant sans freiner votre flux de travail.",
+    "ctaPrimary": "Voir les plugins",
+    "ctaSecondary": "Périmètre de sécurité",
+    "installLabel": "Installer les trois plugins en une commande",
+    "copy": "Copier",
+    "copied": "Copié !",
+    "diagramTitle": "Architecture de protection en 3 couches",
+    "layer1Title": "Outils & Shell",
+    "layer1Sub": "opencode-sandbox · bwrap / sandbox-exec / srt",
+    "layer2Title": "MCP Local & Distant",
+    "layer2Sub": "opencode-mcp-sandbox · srt fail-closed",
+    "layer3Title": "Sortie & Secrets LLM",
+    "layer3Sub": "opencode-leak-guard · DLP, SSRF & audit"
+  },
+  "opencode": {
+    "badge": "Conçu pour OpenCode",
+    "title": "Qu'est-ce qu'OpenCode ?",
+    "text": "OpenCode est un agent de codage IA open-source pour terminal (TUI) et bureau, compatible avec tout fournisseur de modèles. Il lit le code, modifie des fichiers, exécute des commandes et appelle des outils MCP — d'où l'importance de garde-fous locaux stricts.",
+    "link": "Visiter opencode.ai"
+  },
+  "plugins": {
+    "heading": "Trois plugins. Zéro superflu.",
+    "subheading": "Installez-en un ou les trois. Chaque plugin peut installer et mettre à jour ses compagnons depuis les Paramètres OpenCode ou le TUI.",
+    "clickZoom": "Cliquer sur la capture pour agrandir",
+    "links": {
+      "npm": "npm",
+      "github": "GitHub",
+      "issues": "Issues",
+      "docs": "Docs"
+    },
+    "items": {
+      "sandbox": {
+        "role": "Couche 1 · Fichiers, Shell & Réseau",
+        "tagline": "Sandboxing au niveau OS avec invites de permission natives OpenCode.",
+        "bullets": [
+          "Règles autoriser/refuser sur les outils fichiers (une fois, toujours, rejeter)",
+          "Limites shell et réseau via bubblewrap, sandbox-exec ou srt",
+          "Mode lecture seule (Alt+S) et journal d'activité rotatif anonymisé",
+          "Interface Paramètres Desktop, pilule rapide et commandes slash TUI"
+        ],
+        "alt": "Paramètres OpenCode Desktop montrant le panneau opencode-sandbox"
+      },
+      "mcpSandbox": {
+        "role": "Couche 2 · Serveurs MCP",
+        "tagline": "Isolation OS en un clic pour serveurs MCP locaux & blocage distant.",
+        "bullets": [
+          "Exécute les serveurs MCP locaux dans des profils srt isolés",
+          "Bloque ou désinstalle les serveurs MCP locaux et distants (http/sse)",
+          "Démarrage fail-closed et protection en écriture des configs OpenCode",
+          "Journaux stdio bornés par serveur et préréglages Strict, Workspace & npm"
+        ],
+        "alt": "Paramètres OpenCode Desktop montrant le panneau opencode-mcp-sandbox"
+      },
+      "leakGuard": {
+        "role": "Couche 3 · Sortie & DLP Secrets",
+        "tagline": "Ferme les fuites via recherche web, redirections SSRF, Git distant, push & LLM.",
+        "bullets": [
+          "Bloque ou filtre websearch/codesearch et détecte les secrets dans les requêtes",
+          "Résout les redirections webfetch pour bloquer SSRF et IP privées",
+          "Analyse le trafic LLM sortant HTTP, WebSocket & AI SDK (block/redact/localOnly)",
+          "Audit de sécurité opencode.json et durcissement en un clic"
+        ],
+        "alt": "Paramètres OpenCode Desktop montrant le panneau opencode-leak-guard"
+      }
+    }
+  },
+  "security": {
+    "heading": "Pourquoi ces plugins & ce qu'ils couvrent",
+    "intention": "Les agents de code IA ont besoin d'autonomie pour être utiles, mais un accès libre aux fichiers, au shell, aux MCP et au réseau crée de vrais risques. Mon objectif est une défense en profondeur pratique et transparente — tout en restant honnête sur ce qu'un plugin ne peut pas résoudre seul.",
+    "coveredTitle": "Protégé par la suite",
+    "covered": [
+      "Outils fichiers intégrés (read, write, edit, patch, glob, grep, list, cd)",
+      "Commandes shell et terminal via sandbox OS (bwrap / sandbox-exec / srt)",
+      "Processus MCP locaux + blocage/désinstallation des serveurs MCP distants",
+      "Requêtes WebSearch/CodeSearch et redirections WebFetch (SSRF & IP privées)",
+      "Charges LLM sortantes, WebSockets & notifications push (masquage/blocage)",
+      "Configs OpenCode protégées contre l'altération & journaux JSONL anonymisés"
+    ],
+    "uncoveredTitle": "Limites honnêtes (non couvert)",
+    "uncovered": [
+      "Les API LLM cloud reçoivent toujours vos prompts sauf avec localOnly + modèle local",
+      "Trafic interne d'OpenCode/Electron hors hooks (nécessite un pare-feu OS ou bwrap --unshare-net)",
+      "Autres plugins OpenCode tiers s'exécutant dans le même runtime JS",
+      "DNS rebinding (TOCTOU) entre vérification d'URL et requête (atténué, non éliminé en processus)"
+    ]
+  },
+  "install": {
+    "heading": "Démarrage rapide & prérequis OS",
+    "subheading": "Installez via la CLI OpenCode, puis gérez tout visuellement dans Paramètres ou la palette de commandes TUI.",
+    "osLinux": "Linux : ripgrep (rg), bubblewrap (bwrap) & socat",
+    "osMac": "macOS : ripgrep (rg) + sandbox-exec intégré",
+    "osWin": "Windows : Node.js + npx srt windows-install (configuration unique)",
+    "companionTip": "Astuce : chaque plugin inclut un installateur et un outil de mise à jour pour les deux autres compagnons."
+  },
+  "author": {
+    "heading": "Créé par",
+    "name": "Bram van Oploo",
+    "role": "Développeur web senior & fondateur de Sudo Systems aux Pays-Bas.",
+    "github": "GitHub",
+    "website": "sudo.systems"
+  },
+  "footer": {
+    "credits": "Fondé sur pi-sandbox (Chris Arderne), pi-mono (Mario Zechner) et Anthropic sandbox-runtime. Licence MIT.",
+    "closeLightbox": "Fermer l'aperçu"
+  }
+}
