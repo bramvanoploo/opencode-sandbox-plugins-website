@@ -81,7 +81,7 @@ ${PLUGINS.map(
 ## Quick Install
 
 \`\`\`bash
-opencode plugin add @bramvanoploo/opencode-sandbox @bramvanoploo/opencode-mcp-sandbox @bramvanoploo/opencode-leak-guard
+opencode plugin add @bramvanoploo/opencode-sandbox && opencode plugin add @bramvanoploo/opencode-mcp-sandbox && opencode plugin add @bramvanoploo/opencode-leak-guard
 \`\`\`
 
 ## Languages

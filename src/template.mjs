@@ -106,7 +106,7 @@ export function renderPage({ locale, t, siteUrl }) {
   const canonicalUrl = `${siteUrl}/${locale.pathPrefix}`;
   const ogImageUrl = `${siteUrl}/assets/og-image.png`;
   const allInstallCmd =
-    "opencode plugin add @bramvanoploo/opencode-sandbox @bramvanoploo/opencode-mcp-sandbox @bramvanoploo/opencode-leak-guard";
+    "opencode plugin add @bramvanoploo/opencode-sandbox && opencode plugin add @bramvanoploo/opencode-mcp-sandbox && opencode plugin add @bramvanoploo/opencode-leak-guard";
 
   const hreflangLinks = [
     `<link rel="alternate" hreflang="x-default" href="${esc(siteUrl)}/" />`,
