@@ -425,6 +425,9 @@ export function renderPage({ locale, t, siteUrl }) {
   </div>
 
   <script src="${esc(rootRel)}app.js" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f9c0ead8b47d42f78bb6050a17d2fdb3"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;
